@@ -1,2 +1,2 @@
-[Helper Functions](helper-functions)
-[Other Features](other-features)
+* [Helper Functions](helper-functions)
+* [Other Features](other-features)
