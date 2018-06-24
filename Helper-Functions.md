@@ -4,8 +4,9 @@ When called on an object, this method will create a _keys_ property and keep it 
 function MyModel() {
   this.users = require("push-model").trackKeys({});
   this.signIn = function() {
-    this.users[1] = {name: "John"};
-    console.log(this.users.keys);	//[301]
+    this.users[7] = {name: "Ronaldo"};
+    this.users[10] = {name: "Messi"};
+    console.log(this.users.keys);	//[7,10]
   }
 }
 ```
