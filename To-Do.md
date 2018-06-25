@@ -1,1 +1,1 @@
-`Object.observe` no longer works in latest Node, need to migrate to harmony proxy
+//`Object.observe` no longer works in latest Node, need to migrate to harmony proxy (done)
