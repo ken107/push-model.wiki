@@ -3,7 +3,10 @@ If the model object defines the methods "onConnect" and "onDisconnect", they wil
 ```javascript
 class MyModel {
   async signIn(email, pass) {
-    this.session.userInfo = await findUser(email, pass);
+    this.session.userId = await findUser(email, pass);
+  }
+  updatePhone(phone) {
+    updateUser({userId: this.session.userId, phone: phone});
   }
 }
 ```
