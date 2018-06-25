@@ -1,5 +1,12 @@
 ### Session Support
-If the model object defines the methods "onConnect" and "onDisconnect", they will be called automatically when a client connects and when it disconnects.  The special property `model.session` holds an object that is visible only to the current client.
+If the model object defines the methods "onConnect" and "onDisconnect", they will be called automatically when a client connects and when it disconnects.  The special property `session` holds an object that is visible only to the current client.
+```javascript
+class MyModel {
+  async signIn(email, pass) {
+    this.session.userInfo = await findUser(email, pass);
+  }
+}
+```
 
 ### Private Properties
 By default, any property that begins with the underscore character are private and not seen by clients (cannot be subscribed to).  To change this behavior:
@@ -11,7 +18,7 @@ require("push-model").options.excludeProperty = function(obj, prop) {
 ```
 
 ### Splice Patch
-This module uses the [jsonpatch-observe](https://github.com/ken107/jsonpatch-observe) library, which can generate a non-standard "splice" patch that is more efficient than individual add/remove operations.  The splice patch is enabled by default, make sure your client can handle this patch.  To disable this feature:
+This module uses the [jsonpatch-observe](https://github.com/ken107/jsonpatch-observe) library, which can generate a non-standard "splice" patch for array changes that is more efficient than single-element add/remove operations.  The splice patch is enabled by default, make sure your client can handle this patch.  To disable this feature:
 ```javascript
 require("push-model").options.enableSplice = false;
 ```
