@@ -21,7 +21,7 @@ require("push-model").options.excludeProperty = function(obj, prop) {
 ```
 
 ### Splice Patch
-This module uses the [jsonpatch-observe](https://github.com/ken107/jsonpatch-observe) library, which can generate a non-standard "splice" patch for array changes that is more efficient than single-element add/remove operations.  The splice patch is enabled by default, make sure your client can handle this patch.  To disable this feature:
+This module uses the [jsonpatch-observe](https://github.com/ken107/jsonpatch-observe) library, which can generate a non-standard "splice" patch for array changes.  Without this, array changes have to be represented as a series of single-element add/removes, which is quite inefficient.  The splice patch is enabled by default, make sure your client can handle this patch.  To disable this feature, do:
 ```javascript
 require("push-model").options.enableSplice = false;
 ```
